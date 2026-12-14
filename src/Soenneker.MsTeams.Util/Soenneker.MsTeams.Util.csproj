@@ -47,9 +47,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.AdaptiveCards.Util" Version="11.0.108" />
+        <PackageReference Include="Soenneker.AdaptiveCards.Util" Version="11.0.109" />
         <PackageReference Include="Soenneker.MsTeams.Sender" Version="11.0.1190" />
-        <PackageReference Include="Soenneker.ServiceBus.Transmitter" Version="11.0.4128" />
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.272" />
+        <PackageReference Include="Soenneker.ServiceBus.Transmitter" Version="11.0.4131" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.275" />
     </ItemGroup>
 </Project>

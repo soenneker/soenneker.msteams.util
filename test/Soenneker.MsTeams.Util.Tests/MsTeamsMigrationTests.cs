@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
@@ -55,7 +56,7 @@ public class MsTeamsMigrationTests
                 throw new Exception("The application's primary JSON context was replaced.");
             // Exercise the real transport serializer with the current Service Bus API.
             var serializer = provider.GetRequiredService<IServiceBusMessageUtil>();
-            var transport = serializer.BuildMessage(message, message.Type) ??
+            var transport = serializer.BuildMessage(message, message.Type, transmitter.Context ?? throw new Exception("Missing message metadata.")) ??
                             throw new Exception("Queue serialization failed.");
             MsTeamsMessage roundTrip =
                 JsonUtil.Deserialize(transport.Body.ToString(), MsTeamsJsonContext.Default.MsTeamsMessage)!;
@@ -139,23 +140,36 @@ public class MsTeamsMigrationTests
     private sealed class CapturingTransmitter : IServiceBusTransmitter
     {
         public MsTeamsMessage? Message;
+        public JsonSerializerContext? Context;
         public CancellationToken Token;
 
+        [RequiresUnreferencedCode("The legacy transmitter contract requires reflection.")]
+        [RequiresDynamicCode("The legacy transmitter contract may require runtime code generation.")]
         public ValueTask SendMessage<T>(T msgModel, bool useQueue = true, CancellationToken cancellationToken = default)
+            where T : Messages.Base.Message => throw new NotSupportedException();
+
+        public ValueTask SendMessage<T>(T msgModel, JsonSerializerContext jsonContext, bool useQueue = true, CancellationToken cancellationToken = default)
             where T : Messages.Base.Message
         {
+            Context = jsonContext;
             Message = (MsTeamsMessage)(object)msgModel;
             Token = cancellationToken;
             return ValueTask.CompletedTask;
         }
 
+        [RequiresUnreferencedCode("The legacy transmitter contract requires reflection.")]
+        [RequiresDynamicCode("The legacy transmitter contract may require runtime code generation.")]
         public ValueTask InternalSendMessage<T>(T msg, CancellationToken cancellationToken = default)
             where T : Messages.Base.Message => throw new NotSupportedException();
 
+        [RequiresUnreferencedCode("The legacy transmitter contract requires reflection.")]
+        [RequiresDynamicCode("The legacy transmitter contract may require runtime code generation.")]
         public ValueTask SendMessages<T>(IList<T> msgModels, bool useQueue = true,
             CancellationToken cancellationToken = default) where T : Messages.Base.Message =>
             throw new NotSupportedException();
 
+        [RequiresUnreferencedCode("The legacy transmitter contract requires reflection.")]
+        [RequiresDynamicCode("The legacy transmitter contract may require runtime code generation.")]
         public ValueTask InternalSendMessages<T>(IList<T> msgModels, CancellationToken cancellationToken = default)
             where T : Messages.Base.Message => throw new NotSupportedException();
     }

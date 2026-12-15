@@ -171,7 +171,7 @@ public sealed class MsTeamsUtil : IMsTeamsUtil
             Id = Guid.NewGuid().ToString(),
             Type = "msteams"
         };
-        return _serviceBusTransmitter.SendMessage(message, cancellationToken: cancellationToken);
+        return _serviceBusTransmitter.SendMessage(message, MsTeamsJsonContext.Default, cancellationToken: cancellationToken);
     }
 
     private bool IsChannelEnabledCached(string channel)

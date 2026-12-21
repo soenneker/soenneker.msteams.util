@@ -176,7 +176,7 @@ public sealed class MsTeamsUtil : IMsTeamsUtil
 
     private bool IsChannelEnabledCached(string channel)
     {
-        if (!_config.GetValue<bool>("MsTeams:Enabled"))
+        if (!ReadFlag("MsTeams:Enabled"))
             return false;
 
         if (channel.Contains(':', StringComparison.Ordinal))
@@ -194,11 +194,21 @@ public sealed class MsTeamsUtil : IMsTeamsUtil
         }, this);
     }
 
-    private bool UseQueue => _config.GetValue<bool>(_useQueueKey);
+    private bool UseQueue => ReadFlag(_useQueueKey);
 
     public void Dispose()
     {
         _reloadRegistration?.Dispose();
         _reloadRegistration = null;
+    }
+
+    private bool ReadFlag(string key)
+    {
+        string? value = _config[key];
+        if (value is null)
+            return false;
+
+        // Preserve the configuration binder's diagnostics for malformed values.
+        return bool.TryParse(value, out bool flag) ? flag : _config.GetValue<bool>(key);
     }
 }

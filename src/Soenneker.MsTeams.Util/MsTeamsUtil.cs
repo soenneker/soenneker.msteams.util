@@ -30,7 +30,7 @@ public sealed class MsTeamsUtil : IMsTeamsUtil
 
     private readonly bool _isLocal;
 
-    private readonly ConcurrentDictionary<string, bool> _channelEnabledCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, bool> _channelEnabledCache = new(4, 7, StringComparer.OrdinalIgnoreCase);
 
     private IDisposable? _reloadRegistration;
 

@@ -49,7 +49,7 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.AdaptiveCards.Util" Version="11.0.121" />
         <PackageReference Include="Soenneker.MsTeams.Sender" Version="11.0.1217" />
-        <PackageReference Include="Soenneker.ServiceBus.Transmitter" Version="11.0.4161" />
+        <PackageReference Include="Soenneker.ServiceBus.Transmitter" Version="11.0.4162" />
         <PackageReference Include="Soenneker.Utils.Environment" Version="11.0.849" />
         <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.281" />
     </ItemGroup>
